@@ -397,7 +397,8 @@ const VIDEO = [
   { src: "https://assets.mixkit.co/videos/46660/46660-720.mp4", nome: "Sulla griglia" },
   { src: "https://assets.mixkit.co/videos/46661/46661-720.mp4", nome: "Sale e fiamma" },
   { src: "https://assets.mixkit.co/videos/25325/25325-720.mp4", nome: "Il burro" },
-  { src: "https://assets.mixkit.co/videos/47410/47410-720.mp4", nome: "Al taglio" }];
+  { src: "https://assets.mixkit.co/videos/47410/47410-720.mp4", nome: "Al taglio" },
+  { src: "https://assets.mixkit.co/videos/32415/32415-720.mp4", nome: "Nel forno a legna" }];
 const VIDEO_NOTA = "video di prova (Mixkit)", VIDEO_DURATA = 6000;
 let VID = null, VIDS = [], vIdx = 0;
 function texVideo(v) { const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.r = (v.videoWidth / v.videoHeight) || 16 / 9; return t; }
