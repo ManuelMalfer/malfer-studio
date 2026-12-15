@@ -150,6 +150,23 @@ section{position:relative;padding:clamp(72px,11vh,140px) var(--pad)}
 .mc .info span{font-size:12px;color:#6d6f71}
 .mc .apri{margin-top:6px;font-size:13px;color:var(--pomodoro)}
 
+/* siti realizzati */
+.siti-int{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,90px);align-items:end;margin-bottom:clamp(36px,6vh,72px)}
+.siti-int p{font-size:17px;color:rgba(242,239,233,.7);max-width:440px}
+@media (max-width:860px){.siti-int{grid-template-columns:1fr}}
+.siti-g{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,40px)}
+@media (max-width:980px){.siti-g{grid-template-columns:1fr}}
+.sito{display:block}
+.sito .schermo{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1d1f21;border:1px solid var(--linea);border-radius:10px;transition:transform .9s var(--ease),border-color .5s}
+.sito .schermo::before{content:"";position:absolute;inset:0 0 auto;height:22px;z-index:2;background:#191b1d;border-bottom:1px solid var(--linea)}
+.sito .schermo::after{content:"";position:absolute;left:12px;top:8px;z-index:3;width:6px;height:6px;border-radius:50%;background:var(--pomodoro);box-shadow:11px 0 0 var(--argento),22px 0 0 var(--argento)}
+.sito iframe{position:absolute;left:0;top:22px;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none;background:#0d0e0f}
+.sito:hover .schermo{transform:translateY(-10px);border-color:rgba(242,239,233,.4)}
+.sito .info{margin-top:18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sito .info b{font:700 20px var(--display);font-variation-settings:"wdth" 85;text-transform:uppercase}
+.sito .info span{font-size:13px;color:var(--pomodoro);white-space:nowrap}
+.sito p{margin-top:6px;font-size:14px;color:rgba(242,239,233,.65)}
+
 /* metodo */
 .metodo{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linea)}
 .mt{padding:36px 28px 36px 0;border-right:1px solid var(--linea);margin-right:28px}
@@ -217,6 +234,7 @@ section{position:relative;padding:clamp(72px,11vh,140px) var(--pad)}
     <a href="#servizi"><span>Servizi</span><span>Servizi</span></a>
     <a href="#lavori"><span>Lavori</span><span>Lavori</span></a>
     <a href="#menu"><span>Menu</span><span>Menu</span></a>
+    <a href="#siti"><span>Siti</span><span>Siti</span></a>
     <a class="sempre" href="#contatti"><span>Parliamone</span><span>Parliamone</span></a>
   </nav>
 </header>
@@ -271,8 +289,33 @@ section{position:relative;padding:clamp(72px,11vh,140px) var(--pad)}
   <div class="menu-griglia" id="menuG"></div>
 </section>
 
+<section id="siti">
+  <div class="etich"><span>Siti</span><b>( 05 )</b></div>
+  <div class="siti-int">
+    <h2 class="titolo" style="margin:0">Siti che <em>si fanno ricordare</em></h2>
+    <p>Alcuni siti che ho progettato e realizzato da zero. Tocca per aprirli e provarli.</p>
+  </div>
+  <div class="siti-g">
+    <a class="sito su" href="https://manuel.malfer.it/" target="_blank" rel="noopener" data-cur="Apri">
+      <div class="schermo"><iframe data-src="https://manuel.malfer.it/" title="Anteprima di manuel.malfer.it" tabindex="-1" loading="lazy"></iframe></div>
+      <div class="info"><b>Manuel Malfer</b><span>manuel.malfer.it ↗</span></div>
+      <p>Biglietto da visita personale: il nome fatto di particelle che reagiscono al tocco.</p>
+    </a>
+    <a class="sito su" href="https://liam.malfer.it/" target="_blank" rel="noopener" data-cur="Apri">
+      <div class="schermo"><iframe data-src="https://liam.malfer.it/" title="Anteprima di liam.malfer.it" tabindex="-1" loading="lazy"></iframe></div>
+      <div class="info"><b>Liam</b><span>liam.malfer.it ↗</span></div>
+      <p>Una scena notturna animata in cui il personaggio cresce insieme al bambino, giorno dopo giorno.</p>
+    </a>
+    <a class="sito su" href="https://famiglia.malfer.it/" target="_blank" rel="noopener" data-cur="Apri">
+      <div class="schermo"><iframe data-src="https://famiglia.malfer.it/" title="Anteprima di famiglia.malfer.it" tabindex="-1" loading="lazy"></iframe></div>
+      <div class="info"><b>Famiglia</b><span>famiglia.malfer.it ↗</span></div>
+      <p>La famiglia illustrata, con voci e animazioni: ognuno invecchia con il passare degli anni.</p>
+    </a>
+  </div>
+</section>
+
 <section>
-  <div class="etich"><span>Come lavoro</span><b>( 05 )</b></div>
+  <div class="etich"><span>Come lavoro</span><b>( 06 )</b></div>
   <div class="metodo">
     <div class="mt su"><div class="n">01</div><h4>Check-up</h4><p>Guardo come appare oggi il tuo locale online. Gratis, senza impegno.</p></div>
     <div class="mt su"><div class="n">02</div><h4>Proposta</h4><p>Un piano su misura e un preventivo chiaro, solo con quello che serve.</p></div>
@@ -286,7 +329,7 @@ section{position:relative;padding:clamp(72px,11vh,140px) var(--pad)}
 </section>
 
 <section class="contatti" id="contatti">
-  <div class="etich"><span>Contatti</span><b>( 06 )</b></div>
+  <div class="etich"><span>Contatti</span><b>( 07 )</b></div>
   <a href="#" class="grande wa" data-cur="Scrivimi"><span class="nastro"><span>Parliamone <em>—</em></span><span>Parliamone <em>—</em></span><span>Parliamone <em>—</em></span><span>Parliamone <em>—</em></span></span></a>
   <div class="cont-g">
     <div><h5>Iniziamo</h5><div class="az"><a class="bt pieno wa" href="#">WhatsApp <span class="fr">→</span></a><a class="bt" href="../checkup/">Check-up gratuito <span class="fr">→</span></a></div></div>
@@ -320,6 +363,13 @@ async function caricaFoto() {
   const c = ["Ristorante", "Ristorante", "Osteria", "Piatti", "Hotel", "Bar", "Piatti", "Cantina"];
   return { prova: true, foto: ids.map((id, i) => ({ src: `https://images.unsplash.com/photo-${id}?w=1800&q=78&auto=format`, mini: `https://images.unsplash.com/photo-${id}?w=900&q=72&auto=format`, titolo: t[i], cat: c[i] })) };
 }
+
+/* siti realizzati: anteprima vera del sito, caricata solo quando la sezione si avvicina */
+const sitiIf = $$(".sito iframe");
+const sitiScala = () => sitiIf.forEach(f => { f.style.transform = `scale(${f.parentElement.clientWidth / 1280})`; });
+sitiScala(); addEventListener("resize", sitiScala);
+const sitiObs = new IntersectionObserver((v, o) => v.forEach(x => { if (x.isIntersecting) { x.target.src = x.target.dataset.src; o.unobserve(x.target); } }), { rootMargin: "600px" });
+sitiIf.forEach(f => sitiObs.observe(f));
 
 /* WhatsApp: scrivi qui il numero con il prefisso, es. "393401234567" */
 const WHATSAPP = "393381155218";
