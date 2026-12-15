@@ -200,6 +200,7 @@ section{position:relative;padding:clamp(72px,11vh,140px) var(--pad)}
 #lettore .testa{display:flex;justify-content:space-between;align-items:center;padding:max(18px,env(safe-area-inset-top)) var(--pad) 18px;font:700 16px var(--display);text-transform:uppercase}
 #lettore .testa button{background:none;border:1px solid var(--carta);color:var(--carta);font:500 13px var(--body);padding:10px 18px;border-radius:99px}
 #pagine{flex:1;overflow:auto;padding:10px var(--pad) 60px;display:flex;flex-direction:column;align-items:center;gap:20px}
+#pagine img{max-width:min(100%,1400px);max-height:calc(100vh - 120px);object-fit:contain;margin:auto}
 #pagine canvas{max-width:min(100%,1000px);height:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.riga>span,.su{transform:none;opacity:1}}
 </style>
@@ -333,7 +334,7 @@ addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
 document.addEventListener("pointerover", e => {
   const el = e.target.closest("[data-cur],.mc,.lv:not(.fine),#gl");
   cur.classList.toggle("big", !!el);
-  if (el) curT.textContent = el.dataset.cur || (el.classList.contains("mc") ? "Sfoglia" : el.id === "gl" ? "Scatta" : "Guarda");
+  if (el) curT.textContent = el.dataset.cur || (el.classList.contains("mc") ? "Sfoglia" : el.id === "gl" ? "Avanti" : "Apri");
 });
 
 /* apertura WebGL: foto che cambiano con dissolvenza a rumore, lente sotto il mouse */
@@ -389,7 +390,11 @@ function vaiA(i) {
   U.prog.value = 0; inTr = true; tTr = performance.now(); ultimo = tTr; idx = i;
   $("#hN").textContent = String(i + 1).padStart(2, "0"); $("#hNome").textContent = FOTO[i].titolo;
 }
-canvas.addEventListener("click", () => { if (!VID) vaiA((idx + 1) % FOTO.length); });
+canvas.addEventListener("click", () => {
+  if (!VID) return vaiA((idx + 1) % FOTO.length);
+  if (VIDS.filter(Boolean).length < 2) return;
+  let n = (vIdx + 1) % VIDEO.length; while (!VIDS[n]) n = (n + 1) % VIDEO.length; videoA(n);
+});
 
 /* video di apertura: se c'è, sostituisce le foto (con gli stessi effetti) */
 /* video di prova (Mixkit): qui andranno i tuoi. Si alternano con la stessa dissolvenza delle foto */
@@ -439,7 +444,6 @@ const pct = $("#pct");
       const t = texVideo(v); VIDS[0] = { v, t, nome: VIDEO[0].nome }; VID = v;
       U.tA.value = U.tB.value = t; U.rA.value = U.rB.value = t.r; U.prog.value = 1;
       $(".contatore").innerHTML = "<b>Showreel</b> &nbsp;—&nbsp; <span id=\"hNome\">" + VIDEO[0].nome + "</span> · " + VIDEO_NOTA;
-      canvas.dataset.cur = "Guarda";
       VIDEO.slice(1).forEach((x, j) => caricaVideo(x.src).then(w => { if (w) { w.pause(); VIDS[j + 1] = { v: w, t: texVideo(w), nome: x.nome }; } }));
     }
   }
@@ -468,6 +472,7 @@ function costruisciPista(foto) {
   pista.innerHTML = foto.map((f, i) => `<figure class="lv"><div class="ph"><img src="${f.mini}" alt="${f.titolo}"><i class="ang a1"></i><i class="ang a2"></i><i class="ang a3"></i><i class="ang a4"></i></div><figcaption class="cap"><b>${f.titolo}</b><span>${f.cat} · ${String(i + 1).padStart(2, "0")}</span></figcaption></figure>`).join("")
     + `<div class="lv fine"><p>Il prossimo potrebbe essere il tuo locale.</p><a href="#contatti">Parliamone →</a></div>`;
   altezzaPista();
+  pista.querySelectorAll(".lv:not(.fine)").forEach((el, i) => el.addEventListener("click", () => apriFoto(foto[i])));
   pista.querySelector(".fine a").addEventListener("click", e => { e.preventDefault(); lenis.scrollTo("#contatti", { duration: 1.6 }); });
 }
 
@@ -494,6 +499,11 @@ const ioMenu = new IntersectionObserver(es => es.forEach(async e => {
   } catch (err) { console.warn(err); }
 }), { rootMargin: "500px" });
 $$(".mc").forEach(el => { ioMenu.observe(el); el.addEventListener("click", () => apriMenu(+el.dataset.i)); });
+function apriFoto(f) {
+  const box = $("#pagine"); $("#lNome").textContent = f.titolo + " · " + f.cat;
+  box.innerHTML = ""; const im = new Image(); im.src = f.src; im.alt = f.titolo; box.appendChild(im);
+  $("#lettore").classList.add("on"); lenis.stop();
+}
 async function apriMenu(i) {
   const m = MENU[i], box = $("#pagine"); $("#lNome").textContent = m.nome + " · " + m.tipo;
   $("#lettore").classList.add("on"); lenis.stop(); box.innerHTML = "";
