@@ -456,14 +456,14 @@ canvas.addEventListener("click", () => {
 });
 
 /* video di apertura: se c'è, sostituisce le foto (con gli stessi effetti) */
-/* video di prova (Mixkit): qui andranno i tuoi. Si alternano con la stessa dissolvenza delle foto */
+/* video (provvisori, Mixkit): qui andranno i tuoi. Si alternano con la stessa dissolvenza delle foto */
 const VIDEO = [
   { src: "https://assets.mixkit.co/videos/46660/46660-720.mp4", nome: "Sulla griglia" },
   { src: "https://assets.mixkit.co/videos/46661/46661-720.mp4", nome: "Sale e fiamma" },
   { src: "https://assets.mixkit.co/videos/25325/25325-720.mp4", nome: "Il burro" },
   { src: "https://assets.mixkit.co/videos/47410/47410-720.mp4", nome: "Al taglio" },
   { src: "https://assets.mixkit.co/videos/32415/32415-720.mp4", nome: "Nel forno a legna" }];
-const VIDEO_NOTA = "video di prova (Mixkit)", VIDEO_DURATA = 6000;
+const VIDEO_DURATA = 6000;
 let VID = null, VIDS = [], vIdx = 0;
 function texVideo(v) { const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.r = (v.videoWidth / v.videoHeight) || 16 / 9; return t; }
 function videoA(i) {
@@ -490,7 +490,6 @@ const pct = $("#pct");
 (async () => {
   const { prova, foto } = await caricaFoto(); FOTO = foto; TEX = new Array(foto.length);
   $("#hT").textContent = String(foto.length).padStart(2, "0");
-  if (prova) $("#notaProva").textContent = "Foto di prova (Unsplash): qui andranno i tuoi scatti.";
   const primo = Math.min(2, foto.length); let fatti = 0;
   await Promise.all(foto.slice(0, primo).map((f, i) => carica(f.src).then(t => { TEX[i] = t; fatti++; pct.textContent = Math.round(fatti / primo * 100); })));
   foto.slice(primo).forEach((f, j) => carica(f.src).then(t => TEX[primo + j] = t));
@@ -502,7 +501,7 @@ const pct = $("#pct");
     if (v) {
       const t = texVideo(v); VIDS[0] = { v, t, nome: VIDEO[0].nome }; VID = v;
       U.tA.value = U.tB.value = t; U.rA.value = U.rB.value = t.r; U.prog.value = 1;
-      $(".contatore").innerHTML = "<b>Showreel</b> &nbsp;—&nbsp; <span id=\"hNome\">" + VIDEO[0].nome + "</span> · " + VIDEO_NOTA;
+      $(".contatore").innerHTML = "<b>Showreel</b> &nbsp;—&nbsp; <span id=\"hNome\">" + VIDEO[0].nome + "</span>";
       VIDEO.slice(1).forEach((x, j) => caricaVideo(x.src).then(w => { if (w) { w.pause(); VIDS[j + 1] = { v: w, t: texVideo(w), nome: x.nome }; } }));
     }
   }
